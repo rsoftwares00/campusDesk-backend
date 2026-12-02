@@ -224,6 +224,16 @@ export function configureBackendMiddleware(app) {
   app.use(express.urlencoded({ extended: true }));
 
   // Serve local fallback uploads safely with nosniff
+  // app.use(
+  //   '/uploads',
+  //   (_req, res, next) => {
+  //     res.setHeader('X-Content-Type-Options', 'nosniff');
+  //     next();
+  //   },
+  //   express.static(getLocalUploadDir())
+  // );
+
+  if (!process.env.VERCEL) {
   app.use(
     '/uploads',
     (_req, res, next) => {
@@ -232,6 +242,7 @@ export function configureBackendMiddleware(app) {
     },
     express.static(getLocalUploadDir())
   );
+}
 
   app.get('/', (_req, res) => {
     res.send('Hello World');
