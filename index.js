@@ -238,9 +238,10 @@ export function configureBackendMiddleware(app) {
   app.set('trust proxy', 1);
 
   const corsOptions = buildCorsOptions();
-  app.use(cors(corsOptions));
-  app.options('*', cors(corsOptions));
+  // app.use(cors(corsOptions));
+  // app.options('*', cors(corsOptions));
 
+app.use(cors());
   app.use(express.json({ limit: '4mb' }));
   app.use(express.urlencoded({ extended: true }));
 
@@ -274,16 +275,16 @@ export function configureBackendMiddleware(app) {
 export function initSocketServer(httpServer) {
   const allowedOrigins = getAllowedOrigins();
   const io = new Server(httpServer, {
-    cors: {
-      origin: (origin, cb) => {
-        if (isOriginAllowed(origin, allowedOrigins)) {
-          return cb(null, true);
-        }
-        return cb(new Error('Not allowed by CORS'));
-      },
-      methods: ['GET', 'POST'],
-      credentials: true,
-    },
+    // cors: {
+    //   origin: (origin, cb) => {
+    //     if (isOriginAllowed(origin, allowedOrigins)) {
+    //       return cb(null, true);
+    //     }
+    //     return cb(new Error('Not allowed by CORS'));
+    //   },
+    //   methods: ['GET', 'POST'],
+    //   credentials: true,
+    // },
   });
 
   io.use((socket, next) => {
