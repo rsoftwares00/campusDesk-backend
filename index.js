@@ -20,7 +20,7 @@ import chatRoutes from './routes/chatRoutes.js';
 import dashboardRoutes from './routes/dashboardRoutes.js';
 
 function getAllowedOrigins() {
-  const list = ['http://localhost:3000', 'http://localhost:5173'];
+  const list = ['http://localhost:3000', 'http://localhost:5173','https://campus-desk-one.vercel.app'];
   if (env.CLIENT_URL) list.push(env.CLIENT_URL);
   if (env.APP_URL) list.push(env.APP_URL);
   return list;
