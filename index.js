@@ -189,7 +189,7 @@ function getAllowedOrigins() {
   const list = [
     'http://localhost:3000',
     'http://localhost:5173',
-    'https://campus-desk-one.vercel.app',
+    'https://campus-desk-vert.vercel.app',
   ];
   if (env.CLIENT_URL) list.push(env.CLIENT_URL.replace(/\/+$/, ''));
   if (env.APP_URL) list.push(env.APP_URL.replace(/\/+$/, ''));
